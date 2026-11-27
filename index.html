@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create a QR code from text or a link and download it as a PNG. Runs in your browser.">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="vendor/qrcode.js"></script>
+    <script defer src="vendor/qrcode_UTF8.js"></script>
+    <script defer src="index.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="brand"><span class="brand-mark" aria-hidden="true">QR</span> QR Generator</header>
+      <main>
+        <div class="intro">
+          <p class="eyebrow">Privacy first, everything stays in your browser</p>
+          <h1>Create a QR code</h1>
+          <p>Enter text or a link, then generate and download your code.</p>
+        </div>
+        <section class="workspace" aria-label="QR code generator">
+          <form id="qr-form" novalidate>
+            <div class="step"><span>01</span> INPUT</div>
+            <h2>Add text or a link</h2>
+            <label for="content">Link or text</label>
+            <textarea id="content" name="content" rows="5" placeholder="https://example.com" aria-describedby="input-hint status" spellcheck="false"></textarea>
+            <p id="input-hint" class="hint">Text is encoded exactly as entered.</p>
+            <button type="submit" class="primary">Generate QR code <span aria-hidden="true">&rarr;</span></button>
+            <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </form>
+          <div class="result">
+            <div class="step"><span>02</span> PREVIEW</div>
+            <div class="preview">
+              <div id="placeholder">
+                <svg class="placeholder-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+                  <path d="M5 5h20v20H5zM39 5h20v20H39zM5 39h20v20H5zM39 39h8v8h12v12H39zM59 35v8M29 5v8M29 29h8M5 31h12M31 43v16"/>
+                </svg>
+                <p>No QR code yet</p>
+                <span>Enter text and select Generate QR code.</span>
+              </div>
+              <canvas id="qr-code" role="img" aria-label="Generated QR code for your content" hidden></canvas>
+            </div>
+            <button id="download" type="button" class="secondary" disabled><span aria-hidden="true">&darr;</span> Download PNG</button>
+          </div>
+        </section>
+        <p class="privacy"><span aria-hidden="true">&#10003;</span> Your text stays in your browser.</p>
+      </main>
+    </div>
+  </body>
+</html>
