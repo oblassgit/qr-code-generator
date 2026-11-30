@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Create a QR code from text or a link and download it as a PNG. Runs in your browser.">
+    <meta name="description" content="Create a QR code from text or a link and download it as PNG, JPG, or SVG. Runs in your browser.">
     <title>QR Code Generator</title>
     <link rel="stylesheet" href="styles.css">
     <script defer src="vendor/qrcode.js"></script>
@@ -41,7 +41,26 @@
               </div>
               <canvas id="qr-code" role="img" aria-label="Generated QR code for your content" hidden></canvas>
             </div>
-            <button id="download" type="button" class="secondary" disabled><span aria-hidden="true">&darr;</span> Download PNG</button>
+            <div class="export-options">
+              <div>
+                <label for="format">Format</label>
+                <select id="format" aria-describedby="export-hint">
+                  <option value="png">PNG</option>
+                  <option value="jpg">JPG</option>
+                  <option value="svg">SVG</option>
+                </select>
+              </div>
+              <div>
+                <label for="resolution">Resolution</label>
+                <select id="resolution" aria-describedby="export-hint">
+                  <option value="500">500 &times; 500</option>
+                  <option value="1000" selected>1000 &times; 1000</option>
+                  <option value="2000">2000 &times; 2000</option>
+                </select>
+              </div>
+            </div>
+            <p id="export-hint" class="hint" aria-live="polite">PNG has a transparent background. Place it on a light background.</p>
+            <button id="download" type="button" class="secondary" disabled><span aria-hidden="true">&darr;</span> Download</button>
           </div>
         </section>
         <p class="privacy"><span aria-hidden="true">&#10003;</span> Your text stays in your browser.</p>

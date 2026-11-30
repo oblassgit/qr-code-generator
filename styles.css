@@ -8,7 +8,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, textarea { font: inherit; }
+button, textarea, select { font: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 .page { max-width: 1080px; margin: auto; padding: 34px 32px 24px; }
@@ -44,6 +44,10 @@ canvas { width: 210px; height: 210px; max-width: 100%; object-fit: contain; imag
 .secondary { background: white; border: 1px solid #ccd8c6; color: #36573e; }
 .secondary:hover:not(:disabled) { background: #eff4eb; }
 .secondary:disabled { cursor: not-allowed; color: #879282; background: #f3f5ef; border-color: #e4e9df; }
+.export-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.export-options > div { min-width: 0; }
+.export-options select { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #d9e0d6; border-radius: 9px; background: white; color: #23332d; font-size: 13px; }
+.export-options select:disabled { cursor: not-allowed; color: #737e75; background: #f3f5ef; }
 .export-hint { text-align: center; margin: 10px 0 0; }
 .privacy { display: flex; justify-content: center; align-items: center; gap: 7px; color: #74806f; font-size: 11px; text-align: center; margin: 23px 0; line-height: 1.7; }
 footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 55px; border-top: 1px solid #e2e7dc; padding-top: 20px; color: #7d867b; font-size: 11px; }
